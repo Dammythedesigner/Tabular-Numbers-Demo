@@ -7,7 +7,7 @@ Two timer cards count up to 30 seconds side by side — the first uses `font-var
 ## Details
 
 - **Font:** Schibsted Grotesk (loaded via Google Fonts)
-- **Tech:** HTML, CSS, vanilla JS — no dependencies
+- **Tech:** Single-file HTML with embedded CSS and vanilla JS — no dependencies
 - **Icons:** Inline SVGs (checkbox-circle-fill, close-circle-fill)
 
 ## Usage
