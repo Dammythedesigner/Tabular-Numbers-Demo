@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabular Numbers Demo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: transparent;
+      font-family: 'Schibsted Grotesk', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    /* Runtime Cards */
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #F3F4F6;
+      box-shadow: 0 0 2px rgba(12, 11, 14, 0.06);
+      border-radius: 10px;
+      padding: 10px 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Tabular nums on the first card */
+    .card.tabular .time {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Time display */
+    .time {
+      font-weight: 600;
+      color: #1A1A1A;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    /* Group: elapsed time (sec + decimal + cs) */
+    .time-group {
+      display: inline-flex;
+      align-items: baseline;
+    }
+
+    .time .elapsed-sec,
+    .time .total-sec {
+      font-size: 14px;
+      font-weight: 600;
+      color: #74738C;
+    }
+
+    .time .elapsed-cs,
+    .time .total-decimal {
+      font-size: 12px;
+      font-weight: 600;
+      color: #ABABBA;
+    }
+
+    .time .decimal {
+      color: #74738C;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .time .separator {
+      color: #ABABBA;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .time .total-sec {
+      font-weight: 600;
+      color: #74738C;
+    }
+
+    .time .total-decimal {
+      color: #ABABBA;
+      font-weight: 600;
+    }
+
+    /* Proportional card: 3% letter-spacing */
+    .card.proportional .time {
+      letter-spacing: 0.03em;
+    }
+
+    /* Icons */
+    .icon-check {
+      color: #079455;
+      font-size: 16px;
+      width: 16px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-close {
+      color: #E53200;
+      font-size: 16px;
+      width: 16px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Play/Pause Button */
+    .play-btn {
+      width: 90px;
+      height: 36px;
+      background: #2F2F2F;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: 'Schibsted Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 38px;
+      transition: opacity 0.15s ease;
+    }
+
+    .play-btn:hover {
+      opacity: 0.85;
+    }
+
+    .play-btn:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+
+    <!-- Card 1: Tabular Numbers (stable layout) -->
+    <div class="card tabular">
+      <span class="time" id="time1">
+        <span class="time-group"><span class="elapsed-sec">00</span><span class="decimal">.</span><span class="elapsed-cs">00</span></span><span class="separator">/</span><span class="time-group"><span class="total-sec">30</span><span class="decimal">.</span><span class="total-decimal">00</span></span>
+      </span>
+      <span class="icon-check">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.99998 14.6668C11.6818 14.6668 14.6666 11.682 14.6666 8.00016C14.6666 4.31826 11.6818 1.3335 7.99998 1.3335C4.31808 1.3335 1.33331 4.31826 1.33331 8.00016C1.33331 11.682 4.31808 14.6668 7.99998 14.6668ZM11.638 6.3049L7.33331 10.6096L4.52857 7.8049L5.47139 6.8621L7.33331 8.72403L10.6952 5.36209L11.638 6.3049Z" fill="#079455"/></svg>
+      </span>
+    </div>
+
+    <!-- Card 2: Proportional Numbers (shifting layout) -->
+    <div class="card proportional">
+      <span class="time" id="time2">
+        <span class="time-group"><span class="elapsed-sec">00</span><span class="decimal">.</span><span class="elapsed-cs">00</span></span><span class="separator">/</span><span class="time-group"><span class="total-sec">30</span><span class="decimal">.</span><span class="total-decimal">00</span></span>
+      </span>
+      <span class="icon-close">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.00004 14.6668C4.31814 14.6668 1.33337 11.682 1.33337 8.00016C1.33337 4.31826 4.31814 1.3335 8.00004 1.3335C11.6819 1.3335 14.6667 4.31826 14.6667 8.00016C14.6667 11.682 11.6819 14.6668 8.00004 14.6668ZM8.00004 7.05736L6.11442 5.17174L5.17161 6.11454L7.05724 8.00016L5.17161 9.88576L6.11442 10.8286L8.00004 8.94296L9.88564 10.8286L10.8284 9.88576L8.94284 8.00016L10.8284 6.11454L9.88564 5.17174L8.00004 7.05736Z" fill="#E63200"/></svg>
+      </span>
+    </div>
+
+    <!-- Play / Pause Button -->
+    <button class="play-btn" id="playBtn">Play</button>
+
+  </div>
+
+  <script>
+    const btn = document.getElementById('playBtn');
+    const time1 = document.getElementById('time1');
+    const time2 = document.getElementById('time2');
+
+    let playing = false;
+    let startTime = null;
+    let elapsed = 0;
+    let rafId = null;
+    const DURATION = 30000; // 30 seconds in ms
+
+    function fmt(ms) {
+      const totalSec = Math.min(ms / 1000, 30);
+      const sec = Math.floor(totalSec);
+      const cs = Math.floor((totalSec - sec) * 100);
+      return {
+        sec: String(sec).padStart(2, '0'),
+        cs: String(cs).padStart(2, '0')
+      };
+    }
+
+    function buildTimeHTML(f) {
+      return '<span class="time-group"><span class="elapsed-sec">' + f.sec + '</span>'
+           + '<span class="decimal">.</span>'
+           + '<span class="elapsed-cs">' + f.cs + '</span></span>'
+           + '<span class="separator">/</span>'
+           + '<span class="time-group"><span class="total-sec">30</span>'
+           + '<span class="decimal">.</span>'
+           + '<span class="total-decimal">00</span></span>';
+    }
+
+    function render(ms) {
+      const f = fmt(ms);
+      const html = buildTimeHTML(f);
+      time1.innerHTML = html;
+      time2.innerHTML = html;
+    }
+
+    function tick(ts) {
+      if (!startTime) startTime = ts;
+      elapsed = ts - startTime;
+
+      if (elapsed >= DURATION) {
+        elapsed = DURATION;
+        render(elapsed);
+        playing = false;
+        btn.textContent = 'Play';
+        return;
+      }
+
+      render(elapsed);
+      rafId = requestAnimationFrame(tick);
+    }
+
+    btn.addEventListener('click', function () {
+      if (!playing) {
+        playing = true;
+        btn.textContent = 'Pause';
+
+        // Reset if completed
+        if (elapsed >= DURATION) {
+          elapsed = 0;
+          render(0);
+        }
+
+        const savedElapsed = elapsed;
+        startTime = null;
+
+        rafId = requestAnimationFrame(function firstFrame(ts) {
+          startTime = ts - savedElapsed;
+          tick(ts);
+        });
+      } else {
+        playing = false;
+        btn.textContent = 'Play';
+        if (rafId) cancelAnimationFrame(rafId);
+      }
+    });
+  </script>
+
+</body>
+</html>
